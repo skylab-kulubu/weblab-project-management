@@ -1,0 +1,23 @@
+databases:
+  - name: weblab-db
+    databaseName: weblab_db
+    user: weblab
+    plan: free
+
+services:
+  - type: web
+    name: skylab-project-management
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: weblab-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production

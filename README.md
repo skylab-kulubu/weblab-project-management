@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Skylab Project Management
 
-## Getting Started
+## Setup & Deployment on Render
 
-First, run the development server:
+This project is configured for easy deployment on [Render.com](https://render.com).
+
+### Prerequisites
+
+1.  Push this code to a GitHub/GitLab repository.
+2.  Create a Render account.
+
+### Automated Deployment (Blueprints)
+
+1.  Go to **Blueprints** on Render Dashboard.
+2.  Click **New Blueprint Instance**.
+3.  Connect your repository.
+4.  Render will automatically detect `render.yaml` and set up:
+    *   **PostgreSQL Database** (Managed)
+    *   **Web Service** (Next.js App)
+    *   It will auto-link `DATABASE_URL`.
+
+### Manual Deployment
+
+If you prefer to set up manually:
+
+1.  **Create PostgreSQL Service**:
+    *   Name: `weblab-db` (or any)
+    *   Note the **Internal Connection String**.
+
+2.  **Create Web Service**:
+    *   Build Command: `npm install && npm run build`
+    *   Start Command: `npm start`
+    *   **Environment Variables**:
+
+| Variable | Value | Description |
+| :--- | :--- | :--- |
+| `DATABASE_URL` | *`YOUR_POSTGRES_INTERNAL_URL`* | Connection string from Step 1 |
+| `JWT_SECRET` | *`YOUR_SECURE_RANDOM_STRING`* | E.g. locally generated distinct hash |
+| `NODE_ENV` | `production` | Optimizes for performance |
+
+### Post-Deployment
+
+*   **Seeding Data**: After deployment, if you want to reset/seed the database:
+    1.  Go to your Web Service > **Shell**.
+    2.  Run: `npm run prisma:seed` (or `node prisma/seed-native.js` directly).
+
+---
+
+## Local Development
 
 ```bash
+# Start DB
+docker-compose up -d postgres
+
+# Push Schema
+npx prisma db push
+
+# Seed Data (Optional)
+npm run prisma:seed
+
+# Start App
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
