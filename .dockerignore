@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.env
+npm-debug.log
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+prisma.config.ts

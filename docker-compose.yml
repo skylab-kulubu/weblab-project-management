@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: weblab-postgres
+    environment:
+      POSTGRES_USER: weblab
+      POSTGRES_PASSWORD: weblabpassword
+      POSTGRES_DB: weblab_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    container_name: weblab-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://weblab:weblabpassword@postgres:5432/weblab_db?schema=public
+      HOSTNAME: "0.0.0.0"
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+      JWT_SECRET: "weblab_secret_key_2024_secure_hash"
+    restart: always
+    command: sh -c "npm install && npx prisma generate && npm run dev"
+    depends_on:
+      - postgres
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:
