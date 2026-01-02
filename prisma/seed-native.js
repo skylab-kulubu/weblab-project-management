@@ -2,7 +2,7 @@
 const { Client } = require('pg');
 
 const client = new Client({
-    connectionString: "postgresql://weblab:weblabpassword@127.0.0.1:5432/weblab_db?schema=public"
+    connectionString: process.env.DATABASE_URL || "postgresql://weblab:weblabpassword@127.0.0.1:5432/weblab_db?schema=public"
 });
 
 // Simple UUID/CUID simulation
