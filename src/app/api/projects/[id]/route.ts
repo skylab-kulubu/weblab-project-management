@@ -10,6 +10,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
             include: {
                 tasks: { include: { assignee: true } },
                 creator: true,
+                attachments: { include: { uploadedBy: true } },
                 activities: { orderBy: { createdAt: 'desc' }, take: 10 }
             }
         });

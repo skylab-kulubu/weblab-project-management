@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
 import './globals.css';
+import { Toaster } from 'sonner';
 import './globals.css';
 
 const outfit = Outfit({ subsets: ['latin'] });
@@ -19,6 +20,7 @@ export default function RootLayout({
     <html lang="tr">
       <body className={outfit.className}>
         {children}
+        <Toaster richColors position="top-right" theme="dark" />
       </body>
     </html>
   );
