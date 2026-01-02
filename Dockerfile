@@ -7,6 +7,7 @@ WORKDIR /app
 
 # Paketleri yükle
 COPY package.json ./
+COPY prisma.config.ts ./
 COPY prisma ./prisma
 RUN rm -f package-lock.json pnpm-lock.yaml && \
     npm install
